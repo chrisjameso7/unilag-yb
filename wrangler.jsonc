@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "unilag-yearbook",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Must match "name" above.
+    { "binding": "WORKER_SELF_REFERENCE", "service": "unilag-yearbook" }
+  ],
+  "r2_buckets": [
+    // Next.js page cache. Create once: npx wrangler r2 bucket create unilag-yearbook-cache
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "unilag-yearbook-cache" }
+  ],
+  // Secrets and settings live in Cloudflare, not in this file: set them with
+  // `npx wrangler secret put NAME` or in the dashboard (README → Deploying to Cloudflare).
+  // keep_vars stops a deploy from wiping variables set in the dashboard.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

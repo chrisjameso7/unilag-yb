@@ -2,11 +2,15 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
 /**
- * Refreshes the Supabase Auth session cookie on every matched request (Next 16
- * "proxy", formerly middleware). Authorisation is NOT decided here: pages and
- * actions call requireUser / requireAdmin, which re-validate with Supabase.
+ * Refreshes the Supabase Auth session cookie on every matched request.
+ * Authorisation is NOT decided here: pages and actions call requireUser /
+ * requireAdmin, which re-validate with Supabase.
+ *
+ * Kept as Edge `middleware.ts` rather than Next 16's `proxy.ts` on purpose:
+ * proxy.ts always runs on the Node.js runtime, which the Cloudflare (OpenNext)
+ * adapter does not support yet. Move back to proxy.ts once it does.
  */
-export async function proxy(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

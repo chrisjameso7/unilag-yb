@@ -8,7 +8,7 @@ Not an official publication of, or endorsed by, the University of Lagos.
 
 ## Stack
 
-Next.js 16 (App Router, TypeScript, Tailwind 4) · Supabase (Postgres, Auth, Storage) · Paystack · Resend (email) · Studid (when UNILAG is confirmed in its network). Mobile-first throughout.
+Next.js 16 (App Router, TypeScript, Tailwind 4) on Cloudflare Workers · Supabase (Postgres, Auth, Storage) · Paystack · Resend (email) · Studid (when UNILAG is confirmed in its network). Mobile-first throughout.
 
 ## Run it locally
 
@@ -32,7 +32,7 @@ There are no built-in logins. To try payments without Paystack, set `ALLOW_TEST_
 ## Checks
 
 ```bash
-npm run typecheck && npm test && npm run build
+npm run typecheck && npm test && npx opennextjs-cloudflare build
 ```
 
 CI runs all three on every push (`.github/workflows/ci.yml`).
@@ -66,6 +66,29 @@ Deploy the schema with `supabase link` then `supabase db push`. Never run `seed.
 - Templates (*Confirm signup*, *Reset password*, *Change email*) should link to
   `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type={{ .Type }}&next={{ .RedirectTo }}`.
 - Use custom SMTP before launch; the built-in sender is rate-limited.
+
+## Deploying to Cloudflare
+
+The site runs on Cloudflare Workers through the [OpenNext adapter](https://opennext.js.org/cloudflare). CI deploys `main` automatically once typecheck, tests and build pass.
+
+One-time setup (Workers Paid plan recommended: the free plan's Worker size and CPU limits are too small for this app):
+
+1. Create the page-cache bucket: `npx wrangler r2 bucket create unilag-yearbook-cache`
+2. In GitHub → Settings → Secrets and variables → Actions:
+   - **Secrets:** `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers"), `CLOUDFLARE_ACCOUNT_ID`
+   - **Variables:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `APP_URL`
+3. Set the Worker's server settings (once; they survive deploys):
+   ```bash
+   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+   npx wrangler secret put PAYSTACK_SECRET_KEY
+   npx wrangler secret put RESEND_API_KEY
+   ```
+   and as plain variables in the dashboard (Workers → unilag-yearbook → Settings → Variables): `APP_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `EMAIL_FROM`, `OPERATOR_NAME`, `CONTACT_EMAIL`, `STUDID_ENABLED`.
+4. Attach your domain: Workers → unilag-yearbook → Settings → Domains & Routes.
+
+Try the production build locally with `npm run preview` (macOS, Linux or WSL; the adapter does not fully support plain Windows).
+
+Notes: images are served unoptimised (Next's optimiser needs paid Cloudflare Images); the session refresh lives in `src/middleware.ts` rather than `proxy.ts` because the adapter does not yet run Node.js middleware.
 
 ## Payments
 
