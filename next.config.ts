@@ -14,6 +14,9 @@ const host = supabaseHost();
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
+    // On Cloudflare, Next's image optimiser needs the paid Cloudflare Images
+    // service. Portraits are already size-checked on upload, so serve them as-is.
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     remotePatterns: host
       ? [{ protocol: host === "127.0.0.1" || host === "localhost" ? "http" : "https", hostname: host, pathname: "/storage/v1/object/public/**" }]
@@ -40,3 +43,7 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Lets `next dev` see Cloudflare bindings (R2 cache etc.). No effect on builds.
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();
