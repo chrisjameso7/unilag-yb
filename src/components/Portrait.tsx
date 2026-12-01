@@ -35,9 +35,9 @@ export function Portrait({
       className={`absolute inset-0 flex items-center justify-center ${className}`}
       style={{ background: `linear-gradient(150deg, ${p.from}, ${p.via} 50%, ${p.to})`, color: p.ink }}
     >
-      <span className="display text-[clamp(2.5rem,9vw,5rem)] opacity-90">{initials(name)}</span>
+      <span className="display text-[clamp(2.5rem,9vw,5rem)]">{initials(name)}</span>
       {year && (
-        <span className="eyebrow absolute bottom-3 left-3 text-[0.6rem] opacity-55">Yearbook {year}</span>
+        <span className="eyebrow absolute bottom-3 left-3 text-[0.6rem] font-semibold opacity-70">Yearbook {year}</span>
       )}
       <span className="pointer-events-none absolute inset-2 rounded-[0.6rem] border border-current opacity-10" aria-hidden="true" />
     </div>

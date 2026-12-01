@@ -17,9 +17,8 @@ export function Wordmark({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className={`flex items-center gap-2 ${light ? "text-ivory" : "text-navy"}`} aria-label="UNILAG Yearbook — home">
       <LogoMark size={30} light={light} className="shrink-0" />
-      <span className="flex items-baseline gap-1.5">
-        <span className="display text-[1.45rem] leading-none">UNILAG</span>
-        <span className="eyebrow text-[0.62rem] opacity-70">Yearbook</span>
+      <span className="display text-[1.3rem] leading-none tracking-[-0.03em]">
+        UNILAG <span className="font-bold opacity-80">Yearbook</span>
       </span>
     </Link>
   );
@@ -46,17 +45,17 @@ export function Header({ user }: { user: { email: string; isAdmin: boolean } | n
 
   return (
     <>
-    <header className="sticky top-0 z-40 border-b border-navy/10 bg-ivory/90 backdrop-blur supports-[backdrop-filter]:bg-ivory/75">
+    <header className="sticky top-0 z-40 border-b-2 border-navy bg-ivory/95 backdrop-blur supports-[backdrop-filter]:bg-ivory/85">
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Wordmark />
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={active(item.href) ? "page" : undefined}
-              className={`text-[0.875rem] transition-colors ${active(item.href) ? "text-navy" : "text-navy/55 hover:text-navy"}`}
+              className={`rounded-full px-3 py-1.5 font-display text-[0.9rem] font-bold transition-colors ${active(item.href) ? "bg-sun text-navy" : "text-navy/70 hover:bg-navy/5 hover:text-navy"}`}
             >
               {item.label}
             </Link>
@@ -100,7 +99,7 @@ export function Header({ user }: { user: { email: string; isAdmin: boolean } | n
               <Link
                 key={item.href}
                 href={item.href}
-                className="display flex items-center justify-between border-b border-navy/10 py-4 text-[2rem] text-navy"
+                className="display flex items-center justify-between border-b-2 border-navy/10 py-4 text-[2.2rem] text-navy"
               >
                 {item.label}
                 <span aria-hidden="true" className="text-base text-navy/30">→</span>

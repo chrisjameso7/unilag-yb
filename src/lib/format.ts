@@ -40,13 +40,14 @@ export function academicRange(admissionYear: number, graduationYear: number): st
 
 /** Deterministic plate palette so a person's card looks the same on every visit. */
 export function platePalette(seed: string): { from: string; via: string; to: string; ink: string } {
+  // Campus Colour plates: flat, bright, ink lettering.
   const palettes = [
-    { from: "#12203c", via: "#1c3050", to: "#0a1526", ink: "#f3efe4" },
-    { from: "#0b3d2c", via: "#0f5740", to: "#072a1e", ink: "#f3efe4" },
-    { from: "#2c2620", via: "#40382d", to: "#1d1914", ink: "#f6f1e6" },
-    { from: "#20303a", via: "#2c4550", to: "#151f26", ink: "#f3efe4" },
-    { from: "#33262a", via: "#4a3439", to: "#21171a", ink: "#f7efe9" },
-    { from: "#1d2c2a", via: "#2b423e", to: "#121d1b", ink: "#f1efe6" },
+    { from: "#ffd23f", via: "#ffd23f", to: "#ffc61a", ink: "#121212" },
+    { from: "#ff8fb1", via: "#ff8fb1", to: "#ff7aa3", ink: "#121212" },
+    { from: "#9fc3ff", via: "#9fc3ff", to: "#8ab6ff", ink: "#121212" },
+    { from: "#9be0bf", via: "#9be0bf", to: "#86d8b1", ink: "#121212" },
+    { from: "#ffb38a", via: "#ffb38a", to: "#ffa476", ink: "#121212" },
+    { from: "#c9b6ff", via: "#c9b6ff", to: "#bba4ff", ink: "#121212" },
   ];
   let hash = 0;
   for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) % 9973;
