@@ -1,20 +1,29 @@
 @import "tailwindcss";
 
-/* Brand tokens (plan §3). Navy + ivory are the identity; green is an accent. */
+/* Campus Colour tokens. "navy" is now the ink colour (near-black) so every
+   existing text-navy / bg-navy class picks up the new look; ivory is the cream ground. */
 @theme {
-  --color-navy: #101c35;
-  --color-navy-soft: #1a2846;
+  --color-navy: #121212;
+  --color-navy-soft: #2a2a2a;
   --color-green: #087b50;
   --color-green-deep: #055a3a;
-  --color-ivory: #f8f6f0;
-  --color-ivory-deep: #ece8dd;
+  --color-green-bright: #16a36a;
+  --color-ivory: #fff8ec;
+  --color-ivory-deep: #f6ead2;
   --color-paper: #ffffff;
   --color-silver: #a5a9b2;
-  --color-charcoal: #17191d;
-  --color-danger: #9b2c2c;
+  --color-charcoal: #1b1b1b;
+  --color-danger: #b42318;
   --color-amber: #8a6a10;
 
-  --font-display: var(--font-instrument-serif), "Playfair Display", Georgia, serif;
+  --color-sun: #ffd23f;
+  --color-bubblegum: #ff8fb1;
+  --color-sky: #9fc3ff;
+  --color-mint: #9be0bf;
+  --color-peach: #ffb38a;
+  --color-lilac: #c9b6ff;
+
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", Inter, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -31,11 +40,11 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--color-green);
-    color: white;
+    background: var(--color-sun);
+    color: var(--color-navy);
   }
   :focus-visible {
-    outline: 2px solid var(--color-green);
+    outline: 3px solid var(--color-green-bright);
     outline-offset: 2px;
   }
   /* Comfortable tap targets on touch screens */
@@ -68,9 +77,19 @@
 
   .display {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 0.98;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+  }
+  /* Emphasis inside headings becomes a highlighter mark rather than italics. */
+  .display em {
+    font-style: normal;
+    background: var(--color-sun);
+    color: var(--color-navy);
+    padding: 0 0.18em;
+    border-radius: 0.18em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .btn {
@@ -78,24 +97,41 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.875rem; /* 46px — thumb-friendly */
+    min-height: 3rem; /* 48px — thumb-friendly */
     padding: 0 1.25rem;
-    border-radius: 999px;
-    font-size: 0.875rem;
-    font-weight: 500;
+    border-radius: 0.9rem;
+    border: 2px solid transparent;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     transition:
-      background-color 160ms ease,
-      color 160ms ease,
-      border-color 160ms ease,
-      transform 160ms ease;
+      background-color 140ms ease,
+      color 140ms ease,
+      border-color 140ms ease,
+      box-shadow 140ms ease,
+      transform 140ms ease;
     -webkit-tap-highlight-color: transparent;
-  }
-  .btn:active:not(:disabled) {
-    transform: scale(0.98);
   }
   .btn:disabled {
     opacity: 0.55;
     cursor: not-allowed;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  /* Chunky "sticker" buttons: ink outline and a hard offset shadow that presses in. */
+  .btn-primary,
+  .btn-dark,
+  .btn-pop {
+    border-color: var(--color-navy);
+    box-shadow: 3px 3px 0 var(--color-navy);
+  }
+  .btn-primary:active:not(:disabled),
+  .btn-dark:active:not(:disabled),
+  .btn-pop:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--color-navy);
   }
   .btn-primary {
     background: var(--color-green);
@@ -107,20 +143,30 @@
   .btn-dark {
     background: var(--color-navy);
     color: var(--color-ivory);
+    box-shadow: 3px 3px 0 var(--color-sun);
   }
   .btn-dark:hover:not(:disabled) {
     background: var(--color-navy-soft);
   }
+  .btn-pop {
+    background: var(--color-sun);
+    color: var(--color-navy);
+  }
   .btn-ghost {
-    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-color: color-mix(in srgb, currentColor 35%, transparent);
   }
   .btn-ghost:hover:not(:disabled) {
     border-color: currentColor;
   }
   .btn-sm {
-    min-height: 2.25rem;
-    padding: 0 0.875rem;
-    font-size: 0.8125rem;
+    min-height: 2.5rem;
+    padding: 0 0.9rem;
+    font-size: 0.85rem;
+    border-radius: 0.75rem;
+  }
+  .btn-sm.btn-primary,
+  .btn-sm.btn-pop {
+    box-shadow: 2px 2px 0 var(--color-navy);
   }
 
   .input {
@@ -128,9 +174,9 @@
     width: 100%;
     min-height: 2.875rem;
     padding: 0.625rem 0.875rem;
-    border-radius: 0.75rem;
+    border-radius: 0.85rem;
     background: var(--color-paper);
-    border: 1px solid color-mix(in srgb, var(--color-navy) 16%, transparent);
+    border: 2px solid color-mix(in srgb, var(--color-navy) 18%, transparent);
     font-size: 1rem; /* 16px prevents iOS zoom on focus */
     color: var(--color-charcoal);
     transition:
@@ -139,8 +185,8 @@
   }
   .input:focus {
     outline: none;
-    border-color: var(--color-green);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-green) 15%, transparent);
+    border-color: var(--color-navy);
+    box-shadow: 3px 3px 0 var(--color-sun);
   }
   .input::placeholder {
     color: color-mix(in srgb, var(--color-navy) 35%, transparent);
@@ -152,19 +198,42 @@
 
   .card {
     background: var(--color-paper);
-    border: 1px solid color-mix(in srgb, var(--color-navy) 10%, transparent);
+    border: 2px solid var(--color-navy);
     border-radius: 1.25rem;
+  }
+  .card-pop {
+    border: 2px solid var(--color-navy);
+    border-radius: 1.5rem;
+    box-shadow: 4px 4px 0 var(--color-navy);
+  }
+
+  /* Polaroid frame for portraits. */
+  .polaroid {
+    background: white;
+    padding: 0.5rem 0.5rem 2rem;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.14);
+  }
+
+  /* Endless name ticker. */
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
   }
 
   .link {
-    color: var(--color-green);
+    color: var(--color-navy);
+    font-weight: 600;
+    text-decoration-color: var(--color-green-bright);
     text-decoration: underline;
     text-underline-offset: 4px;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: 2px;
   }
 
   .prose-page h2 {
     font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
     font-size: 1.6rem;
     line-height: 1.1;
     margin-top: 2.5rem;
@@ -197,8 +266,14 @@
 .rise {
   animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .rise {
+  .rise,
+  .marquee {
     animation: none;
   }
   * {
@@ -207,7 +282,7 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, var(--color-ivory-deep), #f3f0e8, var(--color-ivory-deep));
+  background: linear-gradient(90deg, var(--color-ivory-deep), #fbf1df, var(--color-ivory-deep));
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }
