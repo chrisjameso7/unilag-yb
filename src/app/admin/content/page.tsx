@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Content" };
 
 const HELP: Record<string, string> = {
-  "archive.entry_fee_kobo": "One-time publication fee in kobo (299900 = ₦2,999). Admins only.",
+  "archive.entry_fee_kobo": "One-time publication fee in kobo (499900 = ₦4,999). Admins only.",
   "university.disclaimer": "Shown in the footer and About page. Keep the independence statement clear.",
   "faces.consent_version": "Bump this when the editorial consent wording changes; new submissions record it.",
 };

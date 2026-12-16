@@ -32,58 +32,75 @@ export default async function StudentPage({ params }: { params: Params }) {
   const [neighbours, facesYears] = await Promise.all([getPublishedNeighbours(profile), getFacesFeaturesForProfile(profile.id)]);
 
   const facts = [
-    ["Faculty", profile.facultyName],
-    ["Department", profile.departmentName],
-    ["Admitted", String(profile.admissionYear)],
-    [profile.graduationStatus === "graduated" ? "Graduated" : "Graduating", String(profile.graduationYear)],
+    ["Faculty", profile.facultyName, "bg-sun"],
+    ["Department", profile.departmentName, "bg-sky"],
+    ["Admitted", String(profile.admissionYear), "bg-mint"],
+    [profile.graduationStatus === "graduated" ? "Graduated" : "Graduating", String(profile.graduationYear), "bg-bubblegum"],
   ];
+  const shortYear = String(profile.graduationYear).slice(-2);
 
   return (
     <SiteShell>
-      <article className="container-page grid gap-8 py-6 md:grid-cols-[0.9fr_1.1fr] md:gap-14 md:py-14">
-        <div className="rise">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-navy">
-            <Portrait name={profile.fullName} src={profile.portraitPath} seed={profile.slug} year={profile.graduationYear} sizes="(max-width: 768px) 100vw, 45vw" priority />
+      <article className="container-page grid gap-10 py-8 md:grid-cols-[0.85fr_1.15fr] md:gap-14 md:py-16">
+        {/* Polaroid portrait */}
+        <div className="rise relative mx-auto w-full max-w-sm md:max-w-none">
+          <div className="polaroid relative -rotate-2 border-2 border-navy">
+            <div className="relative aspect-[4/5] overflow-hidden bg-ivory-deep">
+              <Portrait name={profile.fullName} src={profile.portraitPath} seed={profile.slug} year={profile.graduationYear} sizes="(max-width: 768px) 100vw, 40vw" priority />
+            </div>
+            <p className="absolute bottom-2.5 left-4 right-4 flex items-baseline justify-between gap-3 font-display text-navy">
+              <span className="truncate text-[1.05rem] font-bold">{profile.fullName.split(/\s+/)[0]} · ’{shortYear}</span>
+              <span className="shrink-0 text-[0.7rem] font-medium text-navy/55">{profile.publicIdentifier}</span>
+            </p>
           </div>
-          <p className="mt-3 flex justify-between text-[0.7rem] uppercase tracking-[0.14em] text-charcoal/40">
-            <span>{profile.publicIdentifier}</span>
-            <span>Added {formatDate(profile.createdAt)}</span>
-          </p>
+          <span aria-hidden="true" className="absolute -right-2 -top-3 rotate-6 rounded-full border-2 border-navy bg-sun px-3 py-1 font-display text-[0.85rem] font-extrabold text-navy shadow-[2px_2px_0_var(--color-navy)]">
+            Class of ’{shortYear}
+          </span>
         </div>
 
-        <div className="rise md:pt-6" style={{ animationDelay: "90ms" }}>
-          <nav aria-label="Breadcrumb" className="text-[0.75rem] text-charcoal/50">
-            <Link href="/students" className="hover:text-navy">Students</Link>
-            <span aria-hidden="true"> / </span>
-            <Link href={`/classes/graduation/${profile.graduationYear}`} className="hover:text-navy">Class of {profile.graduationYear}</Link>
+        <div className="rise md:pt-4" style={{ animationDelay: "90ms" }}>
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[0.8rem]">
+            <Link href="/students" className="rounded-full border-2 border-navy/15 px-2.5 py-0.5 text-charcoal/70 hover:border-navy hover:text-navy">Students</Link>
+            <span aria-hidden="true" className="text-navy/30">/</span>
+            <Link href={`/classes/graduation/${profile.graduationYear}`} className="rounded-full border-2 border-navy/15 px-2.5 py-0.5 text-charcoal/70 hover:border-navy hover:text-navy">
+              Class of {profile.graduationYear}
+            </Link>
           </nav>
-          <h1 className="display mt-4 text-[clamp(2.8rem,10vw,5.4rem)] text-navy">{profile.fullName}</h1>
+          <h1 className="display mt-5 text-[clamp(2.8rem,11vw,5.6rem)] text-navy">{profile.fullName}</h1>
 
           {facesYears.length > 0 && (
             <p className="mt-4 flex flex-wrap gap-2">
               {facesYears.map((y) => (
-                <Link key={y} href={`/faces-of-the-year/${y}#${profile.slug}`} className="eyebrow rounded-full bg-green/10 px-3 py-1.5 text-green-deep">
-                  Faces of {y}
+                <Link
+                  key={y}
+                  href={`/faces-of-the-year/${y}#${profile.slug}`}
+                  className="rounded-full border-2 border-navy bg-bubblegum px-3 py-1 font-display text-[0.85rem] font-bold text-navy"
+                >
+                  ★ Faces of {y}
                 </Link>
               ))}
             </p>
           )}
 
           {profile.biography && (
-            <p className="display mt-7 text-[clamp(1.4rem,4.5vw,2rem)] leading-[1.25] text-charcoal/85">“{profile.biography}”</p>
+            <blockquote className="card-pop relative mt-8 bg-paper p-6">
+              <span aria-hidden="true" className="absolute -top-5 left-5 font-display text-[4rem] font-extrabold leading-none text-green-bright">“</span>
+              <p className="font-display text-[clamp(1.3rem,4.2vw,1.8rem)] font-bold leading-[1.2] tracking-[-0.02em] text-navy">{profile.biography}</p>
+            </blockquote>
           )}
 
-          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-navy/10 py-6">
-            {facts.map(([label, value]) => (
-              <div key={label}>
-                <dt className="eyebrow text-charcoal/40">{label}</dt>
-                <dd className="mt-1 text-[0.95rem] text-navy">{value}</dd>
+          <dl className="mt-8 grid grid-cols-2 gap-3">
+            {facts.map(([label, value, tone]) => (
+              <div key={label} className={`rounded-2xl border-2 border-navy p-4 ${tone}`}>
+                <dt className="text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-navy/70">{label}</dt>
+                <dd className="mt-1 font-display text-[1.05rem] font-bold leading-tight text-navy">{value}</dd>
               </div>
             ))}
           </dl>
+          <p className="mt-3 text-[0.75rem] text-charcoal/55">Added {formatDate(profile.createdAt)}</p>
 
           {profile.isDemo && (
-            <p className="mt-6 rounded-xl border border-navy/15 bg-paper p-4 text-[0.8rem] leading-relaxed text-charcoal/60">
+            <p className="mt-6 rounded-2xl border-2 border-dashed border-navy/40 bg-paper p-4 text-[0.85rem] leading-relaxed text-charcoal/70">
               A fictional demonstration entry showing how a yearbook page looks. Not a real student.
             </p>
           )}
@@ -92,18 +109,24 @@ export default async function StudentPage({ params }: { params: Params }) {
             <ShareButtons title={`${profile.fullName} — UNILAG Yearbook`} path={`/student/${profile.slug}`} />
           </div>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link href={`/classes/graduation/${profile.graduationYear}`} className="btn btn-dark">Explore the Class of {profile.graduationYear}</Link>
-            <Link href="/join" className="btn btn-ghost text-navy">Create your own page</Link>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href={`/classes/graduation/${profile.graduationYear}`} className="btn btn-dark">See the Class of {profile.graduationYear}</Link>
+            <Link href="/join" className="btn btn-pop">Make your own page →</Link>
           </div>
 
           {(neighbours.previous || neighbours.next) && (
-            <nav aria-label="More from this class" className="mt-10 grid grid-cols-2 gap-4 border-t border-navy/10 pt-6 text-[0.85rem]">
+            <nav aria-label="More from this class" className="mt-10 grid grid-cols-2 gap-3 text-[0.9rem]">
               {neighbours.previous ? (
-                <Link href={`/student/${neighbours.previous.slug}`} className="text-charcoal/60 hover:text-navy">← {neighbours.previous.fullName}</Link>
+                <Link href={`/student/${neighbours.previous.slug}`} className="card p-4 transition-transform hover:-translate-y-0.5">
+                  <span className="block text-[0.72rem] text-charcoal/55">← Previous</span>
+                  <span className="mt-1 block truncate font-display font-bold text-navy">{neighbours.previous.fullName}</span>
+                </Link>
               ) : <span />}
               {neighbours.next && (
-                <Link href={`/student/${neighbours.next.slug}`} className="text-right text-charcoal/60 hover:text-navy">{neighbours.next.fullName} →</Link>
+                <Link href={`/student/${neighbours.next.slug}`} className="card p-4 text-right transition-transform hover:-translate-y-0.5">
+                  <span className="block text-[0.72rem] text-charcoal/55">Next →</span>
+                  <span className="mt-1 block truncate font-display font-bold text-navy">{neighbours.next.fullName}</span>
+                </Link>
               )}
             </nav>
           )}
