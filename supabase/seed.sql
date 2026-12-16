@@ -29,7 +29,7 @@ from (values
   ('ULY-2027-D014', 'ngozi-chukwu', 'Ngozi Chukwu', 'education', 'human-kinetics', 2023, 2027, 'I spend my mornings running around the track and my afternoons running after group members. Both count as cardio.', 'in_progress'),
   ('ULY-2025-D015', 'yusuf-danjuma', 'Yusuf Danjuma', 'science', 'mathematics', 2021, 2025, 'I found a proof for something last year. I have been looking for it again since. It is somewhere in that notebook.', 'graduated'),
   ('ULY-2029-D016', 'similoluwa-ojo', 'Similoluwa Ojo', 'arts', 'creative-arts', 2025, 2029, 'I paint the lagoon because the lagoon has never once given me an assignment deadline.', 'in_progress'),
-  ('ULY-2026-D017', 'chiamaka-nnadi', 'Chiamaka Nnadi', 'management-sciences', 'finance', 2022, 2026, '₦2,999 was the best return on investment I made this year. Ask me about my portfolio, not my attendance.', 'in_progress'),
+  ('ULY-2026-D017', 'chiamaka-nnadi', 'Chiamaka Nnadi', 'management-sciences', 'finance', 2022, 2026, '₦4,999 was the best return on investment I made this year. Ask me about my portfolio, not my attendance.', 'in_progress'),
   ('ULY-2027-D018', 'bilal-musa', 'Bilal Musa', 'science', 'geology', 2023, 2027, 'I can identify a rock at fifty paces. I still cannot identify where my lecture is. Science has limits.', 'in_progress'),
   ('ULY-2023-D019', 'amara-ihejirika', 'Amara Ihejirika', 'clinical-sciences', 'medicine-and-surgery', 2019, 2023, 'Seven years later, I finally know where the lecture theatre is. It is time to leave.', 'graduated'),
   ('ULY-2028-D020', 'faridah-yusuf', 'Faridah Yusuf', 'science', 'biochemistry', 2024, 2028, 'Everything in the lab smells like the future. Or possibly like the canteen next door. Hard to tell.', 'in_progress'),

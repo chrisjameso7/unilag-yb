@@ -19,9 +19,9 @@ describe("Paystack webhook signature", () => {
 
   it("rejects a tampered body", () => {
     env.PAYSTACK_SECRET_KEY = SECRET;
-    const body = JSON.stringify({ event: "charge.success", data: { amount: 299900 } });
+    const body = JSON.stringify({ event: "charge.success", data: { amount: 499900 } });
     const sig = createHmac("sha512", SECRET).update(body).digest("hex");
-    expect(isValidPaystackSignature(body.replace("299900", "100"), sig)).toBe(false);
+    expect(isValidPaystackSignature(body.replace("499900", "100"), sig)).toBe(false);
   });
 
   it("rejects missing signature or missing secret", () => {

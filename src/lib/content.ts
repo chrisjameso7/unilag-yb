@@ -10,7 +10,7 @@ export type ContentEntry = {
   updatedAt: string;
 };
 
-const DEFAULT_FEE_KOBO = 299900; // ₦2,999 — working launch price (plan §5, step 5)
+const DEFAULT_FEE_KOBO = 499900; // ₦4,999 — launch price
 
 type ContentRow = {
   key: string;

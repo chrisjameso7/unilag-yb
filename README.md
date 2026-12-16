@@ -92,7 +92,7 @@ Notes: images are served unoptimised (Next's optimiser needs paid Cloudflare Ima
 
 ## Payments
 
-- Fee lives in `site_content.archive.entry_fee_kobo` (default 299900 = ₦2,999) and is editable by admins.
+- Fee lives in `site_content.archive.entry_fee_kobo` (default 499900 = ₦4,999) and is editable by admins.
 - Paystack webhook: `https://<domain>/api/webhooks/paystack`. It checks the HMAC signature, stores each event once, re-verifies the transaction with Paystack, then runs the same locked, idempotent fulfilment as the browser redirect. Handles `charge.success`, `charge.failed`, `refund.processed`.
 - Refunds are issued from Admin → Payments via Paystack's refund API.
 

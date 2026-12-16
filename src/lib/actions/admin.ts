@@ -226,7 +226,7 @@ export async function updateContentAction(formData: FormData) {
     redirect("/admin/content?error=Only%20full%20administrators%20can%20change%20the%20price.");
   }
   if (key === "archive.entry_fee_kobo" && !/^[1-9][0-9]{2,8}$/.test(value)) {
-    redirect("/admin/content?error=The%20fee%20is%20a%20whole%20number%20of%20kobo%2C%20e.g.%20299900.");
+    redirect("/admin/content?error=The%20fee%20is%20a%20whole%20number%20of%20kobo%2C%20e.g.%20499900.");
   }
   if (sourceUrl && !/^https?:\/\//.test(sourceUrl)) {
     redirect("/admin/content?error=Source%20URL%20must%20start%20with%20http.");
